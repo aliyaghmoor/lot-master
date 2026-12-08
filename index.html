@@ -23,6 +23,15 @@ header{border-bottom:1px solid var(--line);background:#000}
 .top{display:flex;align-items:center;gap:16px;padding:14px 0}
 .top img{height:46px;width:auto}
 .top .name{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-size:14px}
+.homebtn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:8px 16px;cursor:pointer}
+.homebtn:hover{background:var(--gold);color:#000}
+.homebtn svg{width:16px;height:16px}
+.logolink{display:flex;background:none;border:0;padding:0;cursor:pointer}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.card .foot .pill{margin-top:0}
+.cfx{font-size:12.5px;font-weight:700;color:var(--gold2);text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cfx:hover{background:var(--gold);color:#000}
+.pv .cfx{display:inline-block;margin-top:6px}
 .top .meta{margin-left:auto;color:var(--dim);font-size:12.5px;text-align:right}
 .hero{padding:34px 0 10px}
 .searchbox{position:relative}
@@ -100,8 +109,9 @@ header{border-bottom:1px solid var(--line);background:#000}
 </head>
 <body>
 <header><div class="wrap top">
-  <img src="logo.png" alt="Mr. Motor">
+  <button class="logolink" id="homelogo" aria-label="Home"><img src="logo.png" alt="Mr. Motor"></button>
   <div class="name">Lot Master</div>
+  <button class="homebtn" id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button>
   <div class="meta" id="meta"></div>
 </div></header>
 
@@ -223,6 +233,7 @@ function ownersText(c){
   if (!cf.owners) return 'Owners not shown';
   return cf.owners + (cf.owners === 1 ? ' owner' : ' owner records');
 }
+function cfx(c){ return c.carfaxUrl ? `<a class="cfx" href="${esc(c.carfaxUrl)}" target="_blank" rel="noopener" title="Open the Carfax report">Carfax ↗</a>` : ''; }
 function renderPreview(){
   const list = search(q.value);
   if (list === null){ pv.classList.remove('on'); cur = []; renderGrid(); return; }
@@ -232,7 +243,7 @@ function renderPreview(){
       <img src="${esc(c.img)}" alt="" loading="lazy">
       <div><div class="t">${esc(c.title)}</div>
       <div class="s">Stock ${esc(c.stock)} · ${esc(km(c.km))} · ${esc(c.ext)} · ${esc(ownersText(c))}</div></div>
-      <div class="r"><div class="price">${money(c.price)}</div><span class="pill ${c.pillClass}">${esc(c.pillText)}</span></div>
+      <div class="r"><div class="price">${money(c.price)}</div><span class="pill ${c.pillClass}">${esc(c.pillText)}</span>${cfx(c)}</div>
     </div>`).join('') + (list.length > 7 ? `<div class="none">${list.length - 7} more below</div>` : '')
     : '<div class="none">Nothing on the lot matches that. Try a stock number, a make or a colour.</div>';
   pv.classList.add('on');
@@ -253,6 +264,7 @@ q.addEventListener('keydown', e => {
   else if (e.key === 'Escape'){ pv.classList.remove('on'); }
 });
 pv.addEventListener('mousedown', e => {
+  if (e.target.closest('a')) return;
   const el = e.target.closest('.pv'); if (!el) return;
   e.preventDefault(); show(cur[+el.dataset.i]); pv.classList.remove('on');
 });
@@ -336,14 +348,21 @@ function renderGrid(list){
   const f = FILTERS.find(x => x[0] === filter)[2];
   gridList = (list || cars).filter(f);
   $('#count').textContent = gridList.length + ' of ' + cars.length + ' cars';
-  $('#grid').innerHTML = gridList.map((c, i) => `<button class="card" data-i="${i}">
+  $('#grid').innerHTML = gridList.map((c, i) => `<div class="card" role="button" tabindex="0" data-i="${i}">
     <img src="${esc(c.img)}" alt="" loading="lazy">
     <div class="b"><div class="t">${esc(c.year + ' ' + c.make + ' ' + c.model)}</div>
     <div class="m"><b>${money(c.price)}</b><span>${esc(km(c.km))}</span></div>
     <div class="m"><span>Stock ${esc(c.stock)}</span><span>${esc(ownersText(c))}</span></div>
-    <span class="pill ${c.pillClass}">${esc(c.pillText)}</span></div></button>`).join('');
+    <div class="foot"><span class="pill ${c.pillClass}">${esc(c.pillText)}</span>${cfx(c)}</div></div></div>`).join('');
 }
-$('#grid').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) show(gridList[+b.dataset.i]); });
+$('#grid').addEventListener('click', e => { if (e.target.closest('a')) return; const b = e.target.closest('.card'); if (b) show(gridList[+b.dataset.i]); });
+$('#grid').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')){ e.preventDefault(); show(gridList[+e.target.dataset.i]); } });
+function goHome(){
+  q.value = ''; filter = 'all'; cur = []; pv.classList.remove('on');
+  const d = $('#detail'); d.classList.remove('on'); d.innerHTML = '';
+  renderChips(); renderGrid(); window.scrollTo({top: 0}); q.focus();
+}
+$('#home').addEventListener('click', goHome); $('#homelogo').addEventListener('click', goHome);
 
 const withCf = cars.filter(c => c.cf).length;
 const stamp = LOT.builtAt ? new Date(LOT.builtAt).toLocaleString('en-CA', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : LOT.built;
