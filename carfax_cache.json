@@ -2130,33 +2130,6 @@
 "Personal"
 ]
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/720254/9981_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 41222,
-"lien": "none",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 5,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "",
-"reportDate": "October 1, 2026",
-"services": 5,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Personal Midas Auto",
-"Personal",
-"Commercial"
-]
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/720629/8798_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [],
 "branding": "Normal",
@@ -3567,6 +3540,32 @@
 "usHistory": false,
 "uses": [
 "Lease"
+]
+},
+"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/733092/9966_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
+"amounts": [],
+"branding": "Normal",
+"damageFound": false,
+"damageNotes": [],
+"imported": false,
+"incidents": [],
+"lastOdo": 102150,
+"lien": "not checked",
+"oneOwnerBadge": false,
+"openRecall": false,
+"owners": 3,
+"provinces": [
+"Ontario (Normal)"
+],
+"regIn": "Ontario",
+"report": "71101358",
+"reportDate": "July 7, 2026",
+"services": 14,
+"stolen": false,
+"usHistory": false,
+"uses": [
+"Commercial",
+"Personal"
 ]
 }
 }
