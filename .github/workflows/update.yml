@@ -2,7 +2,7 @@ name: Update lot data
 
 on:
   schedule:
-    - cron: "7 */2 * * *"   # every 2 hours
+    - cron: "23 * * * *"   # hourly backup; GitHub often skips scheduled runs, a Windows task on the dealership PC also runs every 2 hours
   workflow_dispatch:
 
 permissions:
