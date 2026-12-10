@@ -1271,31 +1271,6 @@
 "Personal"
 ]
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/702427/2762_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": true,
-"incidents": [],
-"lastOdo": 52815,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 1,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "70768264",
-"reportDate": "June 22, 2026",
-"services": 2,
-"stolen": false,
-"usHistory": true,
-"uses": [
-"Fleet"
-]
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/704483/6085_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [],
 "branding": "Normal",
@@ -2649,29 +2624,6 @@
 "usHistory": true,
 "uses": []
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/727914/1329_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 47616,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 2,
-"provinces": [
-"Québec (Normal)"
-],
-"regIn": "Québec",
-"report": "73384256",
-"reportDate": "October 13, 2026",
-"services": 8,
-"stolen": false,
-"usHistory": false,
-"uses": []
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/728050/5625_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [],
 "branding": "Normal",
@@ -3195,37 +3147,6 @@
 "report": "72488786",
 "reportDate": "September 3, 2026",
 "services": 12,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Personal"
-]
-},
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/730848/1547_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [
-7594.0
-],
-"branding": "Normal",
-"damageFound": true,
-"damageNotes": [
-"Police report: minor damage",
-"Auction Announcement: AUCTION ANNOUNCED AS ACCIDENT REPAIR AMOUNT"
-],
-"imported": false,
-"incidents": [],
-"lastOdo": 109612,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"otherDamage": 1,
-"owners": 3,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "74508632",
-"reportDate": "November 28, 2026",
-"services": 4,
 "stolen": false,
 "usHistory": false,
 "uses": [
