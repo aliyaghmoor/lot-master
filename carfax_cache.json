@@ -843,29 +843,6 @@
 "usHistory": true,
 "uses": []
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/694717/9001_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": true,
-"incidents": [],
-"lastOdo": 39385,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 1,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "70308216",
-"reportDate": "June 4, 2026",
-"services": 1,
-"stolen": false,
-"usHistory": false,
-"uses": []
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/695330/1069_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [],
 "branding": "Normal",
@@ -3515,6 +3492,38 @@
 "usHistory": true,
 "uses": [
 "Commercial"
+]
+},
+"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/733361/9631_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
+"amounts": [
+9721.86,
+9576.0
+],
+"branding": "Normal",
+"damageFound": true,
+"damageNotes": [
+"Police report: minor damage",
+"Auction Announcement: AUCTION ANNOUNCED AS ACCIDENT REPAIR AMOUNT"
+],
+"imported": false,
+"incidents": [],
+"lastOdo": 70709,
+"lien": "not checked",
+"oneOwnerBadge": false,
+"openRecall": false,
+"otherDamage": 1,
+"owners": 2,
+"provinces": [
+"Ontario (Normal)"
+],
+"regIn": "Ontario",
+"report": "74764231",
+"reportDate": "December 11, 2026",
+"services": 7,
+"stolen": false,
+"usHistory": false,
+"uses": [
+"Personal"
 ]
 }
 }
