@@ -409,7 +409,7 @@ if (location.protocol.startsWith('http')) setInterval(() => {
 }, 600000);
 
 // ---- chat: answers come from the cloud service in /chat, which holds the AI key
-const CHAT_URL = /[?&]chat\b/.test(location.search) ? 'https://lot-master-chat.lot-master-chat.workers.dev' : '';  // empty = chat hidden; testing with ?chat
+const CHAT_URL = 'https://lot-master-chat.lot-master-chat.workers.dev';  // empty = chat hidden
 const log = [];       // {role, content} pairs sent with each question
 let sending = null;   // AbortController while an answer is coming in
 const store = {get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} }};

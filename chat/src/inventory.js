@@ -44,10 +44,10 @@ export function featureList(c) {
 
 // Features customers ask about, sent with every car. The lookup tool covers the rest.
 const POPULAR = [
-  ['sunroof', /sun ?roof|moon ?roof/i], ['panoramic roof', /pano(rama|ramic)/i], ['navigation', /navigat/i],
+  ['sunroof', /sun ?roof|moon ?roof/i], ['panoramic roof', /pan[ao]r[ao]m/i], ['navigation', /navigat/i],
   ['Apple CarPlay', /car ?play/i], ['Android Auto', /android auto/i], ['heated seats', /heated.*seat|seats?\b.*heated/i],
   ['ventilated/cooled seats', /(ventilated|cooled).*seat|seats?\b.*(ventilated|cooled)/i], ['massage seats', /massag/i],
-  ['heated steering wheel', /heated steering|steering wheel\W.*heated/i], ['head-up display', /head-?up display/i],
+  ['heated steering wheel', /heated steering|steering wheel\W.*heated/i], ['head-up display', /heads?[- ]?up/i],
   ['360 camera', /360|surround view|birds?.?eye/i], ['blind spot', /blind.?spot/i], ['adaptive cruise', /adaptive.*cruise|cruise.*adaptive|distronic/i],
   ['lane assist', /lane.?(keep|depart|assist|change)/i], ['remote start', /remote.*start/i], ['keyless entry', /keyless/i],
   ['power liftgate', /(power|hands-?free).*(liftgate|tailgate)/i], ['third row', /3rd row|third.?row/i], ['tow package', /\btow(ing)?\b|trailer/i],
@@ -59,6 +59,7 @@ const POPULAR = [
 export function inventoryText(cars) {
   const rows = [...cars].sort((a, b) => (a.stock < b.stock ? -1 : a.stock > b.stock ? 1 : 0)).map(c => {
     const all = featureList(c);
+    all.push(c.title); // dealer titles name features the option list misses
     const has = POPULAR.filter(([, re]) => all.some(x => re.test(x))).map(([n]) => n);
     return [
       `#${c.stock} | ${c.title}`,
@@ -81,7 +82,7 @@ export function lookUpFeatures(cars, input) {
   for (const s of stocks) if (!pool.some(c => c.stock.toLowerCase() === s)) out.push(`#${s}: not on the lot`);
   if (words.length) {
     for (const c of pool) {
-      const hit = featureList(c).filter(x => words.every(w => x.toLowerCase().includes(w)));
+      const hit = [...featureList(c), `listing title: ${c.title}`].filter(x => words.every(w => x.toLowerCase().includes(w)));
       if (hit.length) out.push(`#${c.stock} ${c.title}: ${hit.slice(0, 3).join('; ')}`);
     }
     if (!out.length) out.push(`No car${stocks.length ? ' of these' : ''} lists a feature containing "${words.join(' ')}".`);
