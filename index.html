@@ -104,6 +104,30 @@ header{border-bottom:1px solid var(--line);background:#000}
   .pv img{width:72px;height:50px}
   .top .meta{display:none}
 }
+#ask{position:fixed;right:20px;bottom:20px;z-index:40;background:var(--gold);color:#111;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#chat{position:fixed;right:20px;bottom:20px;z-index:50;width:min(420px,calc(100vw - 40px));height:min(640px,calc(100dvh - 40px));background:var(--panel);border:1px solid var(--gold);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.8)}
+#ask[hidden],#chat[hidden],#chatpass[hidden],#chatform[hidden]{display:none}
+.chead{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:#000}
+.chead b{color:var(--gold);font-size:15px;margin-right:auto}
+.chead button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:8px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer}
+.chead button:hover{border-color:var(--gold)}
+#msgs{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:12px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--gold);color:#111;font-weight:600}
+.msg.ai{align-self:flex-start;background:var(--panel2)}
+.msg.err{align-self:flex-start;border:1px solid var(--bad)}
+.msg.wait{color:var(--dim)}
+.msg .car{background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold2);font:inherit;font-weight:700;padding:0;cursor:pointer}
+.sugg{align-self:flex-start;text-align:left;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}
+.sugg:hover{border-color:var(--gold)}
+.cform{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end}
+.cform textarea,.cform input{flex:1;min-width:0;font:500 16px/1.35 Montserrat,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);border:1px solid var(--gold);border-radius:10px;padding:11px 12px;resize:none}
+.cform textarea{max-height:130px}
+.cform .btn{min-height:46px}
+.cform .btn:disabled{opacity:.5;cursor:default}
+.cnote{color:var(--dim);font-size:11.5px;padding:0 14px 10px}
+body.canask #grid{padding-bottom:100px}
+@media (max-width:760px){#chat{right:0;bottom:0;width:100vw;height:100dvh;border:0;border-radius:0}}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
@@ -131,6 +155,14 @@ header{border-bottom:1px solid var(--line);background:#000}
   <div class="count" id="count"></div>
   <div id="grid"></div>
 </main>
+<button id="ask" hidden>Ask about the lot</button>
+<section id="chat" role="dialog" aria-label="Ask about the lot" hidden>
+  <div class="chead"><b>Ask about the lot</b><button id="chatnew">New chat</button><button id="chatx">Close</button></div>
+  <div id="msgs" aria-live="polite"></div>
+  <form class="cform" id="chatpass" hidden><input id="passin" type="password" autocomplete="off" placeholder="Team passcode" aria-label="Team passcode"><button class="btn">Unlock</button></form>
+  <form class="cform" id="chatform"><textarea id="chatin" rows="1" maxlength="2000" placeholder="Ask about any car" aria-label="Your question"></textarea><button class="btn" id="chatsend">Send</button></form>
+  <div class="cnote">AI can be wrong. Check the Carfax before you quote it.</div>
+</section>
 <div class="toast" id="toast">Copied</div>
 
 <script>document.write('<script src="cars.js?t='+Date.now()+'"><\/script>')</script>
@@ -269,7 +301,7 @@ pv.addEventListener('mousedown', e => {
   e.preventDefault(); show(cur[+el.dataset.i]); pv.classList.remove('on');
 });
 document.addEventListener('click', e => { if (!e.target.closest('.searchbox')) pv.classList.remove('on'); });
-document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); q.select(); } });
+document.addEventListener('keydown', e => { if (e.key === '/' && !e.target.closest('input,textarea')){ e.preventDefault(); q.focus(); q.select(); } });
 
 // ---- detail
 function fact(l, v, cls){ return `<div class="fact"><div class="l">${esc(l)}</div><div class="v ${cls || ''}">${v}</div></div>`; }
@@ -371,10 +403,80 @@ $('#meta').innerHTML = `${cars.length} cars · ${withCf} Carfax reports read<br>
 if (location.protocol.startsWith('http')) setInterval(() => {
   fetch('cars.js?t=' + Date.now(), {cache: 'no-store'}).then(r => r.text()).then(t => {
     const m = t.match(/"builtAt":"([^"]+)"/);
-    if (m && LOT.builtAt && m[1] !== LOT.builtAt && !q.value.trim() && !$('#detail').classList.contains('on')) location.reload();
+    if (m && LOT.builtAt && m[1] !== LOT.builtAt && !q.value.trim() && !$('#detail').classList.contains('on') && !chatBusy()) location.reload();
     else if (m && LOT.builtAt && m[1] !== LOT.builtAt) $('#meta').innerHTML = 'New data is ready<br><a href="" onclick="location.reload();return false">Refresh now</a>';
   }).catch(() => {});
 }, 600000);
+
+// ---- chat: answers come from the cloud service in /chat, which holds the AI key
+const CHAT_URL = '';  // empty = chat hidden
+const log = [];       // {role, content} pairs sent with each question
+let sending = null;   // AbortController while an answer is coming in
+const store = {get(k){ try { return localStorage.getItem(k) || ''; } catch { return ''; } }, set(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} }};
+let pass = store.get('lotpass');
+function chatBusy(){ return !$('#chat').hidden || log.length > 0; }
+const SUGG = ['Which SUVs under $40k have a clean Carfax?', 'Compare the two cheapest Porsches', 'Which cars have one owner and under 40,000 km?'];
+function bubble(cls, text){ const m = document.createElement('div'); m.className = 'msg ' + cls; m.textContent = text; $('#msgs').append(m); $('#msgs').scrollTop = 1e9; return m; }
+function rich(text){
+  return esc(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^(\s*)[-*] /gm, '$1• ')
+    .replace(/#([A-Za-z0-9-]+)/g, (m, s) => cars.some(c => c.stock.toLowerCase() === s.toLowerCase()) ? `<button type="button" class="car" data-s="${s}">${m}</button>` : m);
+}
+function chatStart(){
+  $('#msgs').innerHTML = '';
+  $('#chatpass').hidden = !!pass; $('#chatform').hidden = !pass;
+  if (!pass){ bubble('ai', 'Enter the team passcode to start. You only do this once on each device.'); return; }
+  bubble('ai', 'Ask me about any car on the lot: price, km, Carfax, owners, features.');
+  SUGG.forEach(t => { const b = document.createElement('button'); b.className = 'sugg'; b.textContent = t; b.onclick = () => askLot(t); $('#msgs').append(b); });
+}
+async function askLot(text){
+  text = text.trim(); if (!text || sending) return;
+  document.querySelectorAll('.sugg').forEach(b => b.remove());
+  const mine = bubble('me', text), out = bubble('ai wait', 'Checking the lot…');
+  const ctl = sending = new AbortController(); $('#chatsend').disabled = true;
+  let answer = '', done = false, err = '', status = 0;
+  const line = l => { if (!l) return; const o = JSON.parse(l); if (o.t) answer += o.t; if (o.error) err = o.error; if (o.done) done = true; };
+  try {
+    const r = await fetch(CHAT_URL, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-Team-Passcode': encodeURIComponent(pass)}, body: JSON.stringify({messages: [...log, {role: 'user', content: text}]}), signal: ctl.signal});
+    status = r.status;
+    if (!r.ok) err = (await r.json().catch(() => ({}))).error || 'The assistant had a problem. Try again.';
+    else {
+      const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+      for (;;){
+        const x = await rd.read(); if (x.done) break;
+        buf += dec.decode(x.value, {stream: true});
+        const ls = buf.split('\n'); buf = ls.pop(); ls.forEach(line);
+        if (answer){
+          const box = $('#msgs'), low = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+          out.className = 'msg ai'; out.innerHTML = rich(answer); if (low) box.scrollTop = 1e9;
+        }
+      }
+      line(buf.trim());
+      if (!done && !err) err = 'The answer was cut off. Try again.';
+    }
+  } catch { err = navigator.onLine ? 'Could not reach the assistant. Try again.' : 'No internet connection.'; }
+  if (sending !== ctl) return; // New chat was pressed
+  sending = null; $('#chatsend').disabled = false;
+  if (done && answer.trim()){ log.push({role: 'user', content: text}, {role: 'assistant', content: answer}); return; }
+  if (!answer) out.remove();
+  if (status === 401){ pass = ''; store.set('lotpass', ''); chatStart(); bubble('err', err); $('#passin').focus(); return; }
+  bubble('err', err || 'No answer came back. Try again.');
+  if (!answer) mine.remove();
+  if (!$('#chatin').value) $('#chatin').value = text;
+}
+function chatOpen(on){ $('#chat').hidden = !on; $('#ask').hidden = on; if (on){ if (!log.length && !sending) chatStart(); $(pass ? '#chatin' : '#passin').focus(); } else $('#ask').focus(); }
+if (CHAT_URL){
+  $('#ask').hidden = false; document.body.classList.add('canask');
+  $('#ask').onclick = () => chatOpen(true); $('#chatx').onclick = () => chatOpen(false);
+  $('#chatnew').onclick = () => { if (sending){ sending.abort(); sending = null; $('#chatsend').disabled = false; } log.length = 0; chatStart(); };
+  $('#chatpass').onsubmit = e => { e.preventDefault(); const v = $('#passin').value.trim(); if (!v) return; pass = v; store.set('lotpass', v); $('#passin').value = ''; chatStart(); $('#chatin').focus(); };
+  const ci = $('#chatin');
+  const fit = () => { ci.style.height = 'auto'; ci.style.height = ci.scrollHeight + 2 + 'px'; };
+  ci.addEventListener('input', fit);
+  $('#chatform').onsubmit = e => { e.preventDefault(); if (sending) return; const v = ci.value; ci.value = ''; fit(); askLot(v); };
+  ci.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); $('#chatform').requestSubmit(); } });
+  $('#chat').addEventListener('keydown', e => { if (e.key === 'Escape') chatOpen(false); });
+  $('#msgs').addEventListener('click', e => { const b = e.target.closest('.car'); if (!b) return; const c = cars.find(x => x.stock.toLowerCase() === b.dataset.s.toLowerCase()); if (matchMedia('(max-width:760px)').matches) chatOpen(false); show(c); });
+}
 renderChips(); renderGrid();
 window.__lot = {search, show, cars};
 })();

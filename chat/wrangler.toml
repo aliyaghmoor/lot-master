@@ -1,0 +1,21 @@
+name = "lot-master-chat"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+# Keep variables set in the Cloudflare dashboard when this redeploys.
+keep_vars = true
+
+[vars]
+CARS_URL = "https://aliyaghmoor.github.io/lot-master/cars.js"
+ALLOWED_ORIGINS = "https://aliyaghmoor.github.io"
+MODEL = "claude-opus-5-5"
+
+# 15 requests a minute per visitor. Also slows down passcode guessing.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 15, period = 60 }
+
+# Secrets, set in the Cloudflare dashboard and never in this public repo:
+#   ANTHROPIC_API_KEY
+#   TEAM_PASSCODE

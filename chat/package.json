@@ -1,0 +1,9 @@
+{
+  "name": "lot-master-chat",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "test": "node test.mjs" },
+  "dependencies": { "@anthropic-ai/sdk": "1.20.0" },
+  "devDependencies": { "wrangler": "4.173.1" },
+  "engines": { "node": ">=20" }
+}
