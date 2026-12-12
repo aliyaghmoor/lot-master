@@ -8,7 +8,7 @@ keep_vars = true
 [vars]
 CARS_URL = "https://aliyaghmoor.github.io/lot-master/cars.js"
 ALLOWED_ORIGINS = "https://aliyaghmoor.github.io"
-MODEL = "claude-opus-5-5"
+MODEL = "claude-haiku-5-5"
 
 # 15 requests a minute per visitor. Also slows down passcode guessing.
 [[ratelimits]]

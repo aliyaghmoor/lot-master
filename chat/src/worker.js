@@ -117,13 +117,11 @@ export default {
       try {
         const turn = [...messages];
         for (let round = 1; ; round++) {
-          stream = client.beta.messages.stream({
+          stream = client.messages.stream({
             model: env.MODEL,
             max_tokens: 8000,
             thinking: { type: 'adaptive' },
             output_config: { effort: 'medium' },
-            betas: ['server-side-fallback-2026-07-01'],
-            fallbacks: 'default',
             tools: TOOLS,
             tool_choice: { type: round < MAX_ROUNDS ? 'auto' : 'none' },
             system: [

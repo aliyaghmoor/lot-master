@@ -94,7 +94,7 @@ try {
   const hello = await lines(r);
   assert.ok(hello.text.startsWith(`Echo: hello #${stock}`) && hello.done && !hello.error);
   assert.equal(seen[0].headers.authorization, 'Bearer test-key');
-  assert.match(seen[0].headers['anthropic-beta'], /server-side-fallback/);
+  assert.equal(seen[0].body.model, 'claude-haiku-5-5');
   assert.ok(seen[0].body.system[1].text.includes('#' + stock));
   const t = await lines(await ask(q('tool please')));
   assert.equal(t.text, `Checking.\n\nFound **it** on #${stock}.`);
