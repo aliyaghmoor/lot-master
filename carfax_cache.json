@@ -422,31 +422,6 @@
 "Commercial"
 ]
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/669252/5570_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 83670,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 3,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "72334799",
-"reportDate": "August 27, 2026",
-"services": 10,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Personal"
-]
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/672362/450_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [],
 "branding": "Normal",
@@ -768,31 +743,6 @@
 "services": 14,
 "stolen": false,
 "usHistory": true,
-"uses": [
-"Personal"
-]
-},
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/688594/2858_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 58929,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 5,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "71697657",
-"reportDate": "August 3, 2026",
-"services": 15,
-"stolen": false,
-"usHistory": false,
 "uses": [
 "Personal"
 ]
@@ -2216,32 +2166,6 @@
 "usHistory": false,
 "uses": []
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/722249/2988_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 50770,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 1,
-"provinces": [
-"Québec (Normal)",
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "71200107",
-"reportDate": "July 13, 2026",
-"services": 6,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Personal"
-]
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/722268/1612_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [],
 "branding": "Normal",
@@ -2702,31 +2626,6 @@
 "usHistory": false,
 "uses": [
 "Lease"
-]
-},
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/728393/3097_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 54689,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 1,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "73460356",
-"reportDate": "October 15, 2026",
-"services": 12,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Personal"
 ]
 },
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/728766/6486_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
@@ -3291,49 +3190,6 @@
 "stolen": false,
 "usHistory": false,
 "uses": [
-"Personal"
-]
-},
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/732131/8127_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [
-10935.0,
-9869.0,
-1766.0,
-7566.0,
-6696.0,
-2805.0,
-3013.0
-],
-"branding": "Normal",
-"damageFound": true,
-"damageNotes": [
-"Estimate: REAR CENTER",
-"Claim: Other Damage",
-"Estimate: NON-COLLISION",
-"Police report: moderate damage",
-"Estimate: LEFT SIDE",
-"Police report: minor damage",
-"Estimate: RIGHT SIDE"
-],
-"imported": false,
-"incidents": [],
-"lastOdo": 111146,
-"lien": "none",
-"oneOwnerBadge": false,
-"openRecall": false,
-"otherDamage": 0,
-"owners": 2,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "",
-"reportDate": "November 30, 2026",
-"services": 6,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Commercial",
 "Personal"
 ]
 },
