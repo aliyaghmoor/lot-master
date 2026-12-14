@@ -7,8 +7,48 @@ import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 
+import { parseCars } from './src/inventory.js';
+import { findCars, findCarsTool, hasFeature, listText, matchText } from './src/search.js';
+
 const CARS = fs.readFileSync('../cars.js', 'utf8');
 const stock = CARS.match(/"stock": ?"([^"]+)"/)[1];
+const { cars } = parseCars(CARS);
+
+// The search itself: compare with plain filters written separately, and prove that no car disappears.
+{
+  const ids = l => l.map(c => c.stock).sort().join();
+  const same = (input, plain) => assert.equal(ids(findCars(cars, input).cars), ids(cars.filter(plain)), JSON.stringify(input));
+  same({}, () => true);
+  same({ makes: ['Toyota', 'Lexus'] }, c => c.make === 'Toyota' || c.make === 'Lexus');
+  same({ bodies: ['SUV'], carfax: ['clean'], max_price: 40000 }, c => /SUV|Crossover/.test(c.body) && c.status === 'clean' && c.price && c.price <= 40000);
+  same({ exterior: ['gray'] }, c => /gr[ae]y/i.test(c.ext));
+  same({ min_claim: 10000 }, c => (c.cf?.maxAmount ?? 0) >= 10000);
+  same({ max_km: '40000', one_owner: 'true' }, c => c.km > 0 && c.km <= 40000 && c.cf && (c.cf.oneOwnerBadge || c.cf.owners === 1));
+  same({ text: ['burmester'] }, c => /burmester/i.test([c.title, ...c.features.filter(f => !/optional|not available/i.test(f))].join()));
+  const raw = c => [c.title, ...c.features.filter(f => !/not available/i.test(f))].join(' | ');
+  const massage = findCars(cars, { features: ['massage seats'] });
+  for (const c of cars.filter(c => /massag/i.test(raw(c)))) assert.ok([...massage.cars, ...massage.maybe].includes(c), 'massage seats missed #' + c.stock);
+  // Each choice of a filter, plus "not sure", must add up to the whole lot.
+  for (const [k, p] of Object.entries(findCarsTool(cars).input_schema.properties)) {
+    if (!p.items?.enum || k === 'features' || k === 'past_use') continue;
+    const r = findCars(cars, { [k]: p.items.enum });
+    assert.equal(r.total + r.maybe.length, cars.length, k + ' loses cars');
+  }
+  const car = (features, more = {}) => ({ stock: 'T1', title: 'Test', body: 'SUV', seats: '5', features, ...more });
+  assert.equal(hasFeature(car(['Heated Leather Steering Wheel']), 'heated steering wheel'), true);
+  assert.equal(hasFeature(car(['14-Way Power Heated Massaging Front Seats']), 'massage seats'), true);
+  assert.equal(hasFeature(car(['Wireless Charging - Optional']), 'wireless charging'), null);
+  assert.equal(hasFeature(car(['Night Vision - Not Available']), 'night vision'), false);
+  assert.equal(hasFeature(car(['Power Rear Windows and Fixed 3rd Row Windows']), 'third row'), false);
+  assert.equal(hasFeature(car(['3rd Row Seating']), 'third row'), null);
+  assert.equal(hasFeature(car([], { seats: '7' }), 'third row'), true);
+  assert.equal(matchText([{ name: 'Bumester High-End Sound' }], 'burmester'), null);
+  const porsche = findCars(cars, { makes: ['Porsche'], sort: 'price_low', limit: 1 });
+  assert.equal(porsche.cars[0].price, Math.min(...cars.filter(c => c.make === 'Porsche' && c.price).map(c => c.price)));
+  assert.ok(findCars(cars, { makes: ['Tesla'] }).error && findCars(cars, { color: 'red' }).error && findCars(cars, { limit: 3 }).error);
+  for (const c of massage.cars) assert.ok(listText(massage, 'Text').includes('#' + c.stock));
+  assert.equal(listText(massage, [...massage.cars, ...massage.maybe].map(c => '#' + c.stock).join(' ')), '');
+}
 const seen = [];
 const sse = (res, events) => {
   res.writeHead(200, { 'content-type': 'text/event-stream' });
@@ -33,18 +73,21 @@ http.createServer(async (req, res) => {
     res.writeHead(s, { 'content-type': 'application/json', 'x-should-retry': 'false' });
     res.end(JSON.stringify({ type: 'error', error: { type, message } }));
   };
-  if (Array.isArray(last)) return reply([...text(0, `Found **it** on #${stock}.`), ...end('end_turn')]);
+  const search = (i, json) => [
+    { type: 'content_block_start', index: i, content_block: { type: 'tool_use', id: 't1', name: 'find_cars', input: {} } },
+    { type: 'content_block_delta', index: i, delta: { type: 'input_json_delta', partial_json: json.slice(0, 9) } },
+    { type: 'content_block_delta', index: i, delta: { type: 'input_json_delta', partial_json: json.slice(9) } },
+    { type: 'content_block_stop', index: i }, ...end('tool_use')];
+  if (body.tool_choice.type === 'tool') return reply(search(0, '{"makes":["Porsche"]}'));
+  if (last === 'lazy') return reply([...text(0, 'Two: ' + cars.filter(c => c.make === 'Porsche').slice(0, 2).map(c => '#' + c.stock).join(' ')), ...end('end_turn')]);
+  if (Array.isArray(last)) return reply([...text(0, 'Found some.'), ...end('end_turn')]);
   if (last === 'badkey') return fail(401, 'authentication_error', 'invalid x-api-key');
   if (last === 'nocredit') return fail(400, 'invalid_request_error', 'Your credit balance is too low to access the Anthropic API.');
   if (last === 'refuse') return reply(end('refusal'));
   if (last === 'drop') { sse(res, [start, ...text(0, 'Half an ans').slice(0, 2)]); return setTimeout(() => res.destroy(), 200); }
   if (last.startsWith('tool')) return reply([
     ...text(0, 'Checking.'),
-    { type: 'content_block_start', index: 1, content_block: { type: 'tool_use', id: 't1', name: 'look_up_features', input: {} } },
-    { type: 'content_block_delta', index: 1, delta: { type: 'input_json_delta', partial_json: '{"contains":"burm' } },
-    { type: 'content_block_delta', index: 1, delta: { type: 'input_json_delta', partial_json: 'ester"}' } },
-    { type: 'content_block_stop', index: 1 },
-    ...end('tool_use')]);
+    ...search(1, '{"features":["massage seats"]}')]);
   reply([...text(0, `Echo: ${last} #${stock}\n- one\n- two <img src=x onerror=alert(1)>`), ...end('end_turn')]);
 }).listen(8798);
 
@@ -97,9 +140,12 @@ try {
   assert.equal(seen[0].body.model, 'claude-haiku-5-5');
   assert.ok(seen[0].body.system[1].text.includes('#' + stock));
   const t = await lines(await ask(q('tool please')));
-  assert.equal(t.text, `Checking.\n\nFound **it** on #${stock}.`);
+  const massage = findCars(cars, { features: ['massage seats'] });
+  assert.equal(t.text, 'Checking.\n\nFound some.\n\n' + listText(massage, ''), 'the app prints every match itself');
   assert.ok(t.done);
-  assert.match(seen.at(-1).body.messages.at(-1).content[0].content, /Burmester/);
+  assert.match(seen.at(-1).body.messages.at(-1).content[0].content, new RegExp(`^${massage.total} cars match`));
+  const lazy = await lines(await ask(q('lazy')));
+  for (const c of cars.filter(c => c.make === 'Porsche')) assert.ok(lazy.text.includes('#' + c.stock), 'list without a search must be completed');
   assert.equal(JSON.stringify(seen[0].body.system), JSON.stringify(seen.at(-1).body.system), 'prefix must stay cacheable');
   const long = Array.from({ length: 31 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'm' + i }));
   assert.ok((await lines(await ask(long))).done);
