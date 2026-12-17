@@ -1769,40 +1769,6 @@
 "Commercial"
 ]
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/715527/3557_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [
-1584.31,
-1584.0,
-1228.0,
-438.0
-],
-"branding": "Normal",
-"damageFound": true,
-"damageNotes": [
-"Glass record"
-],
-"imported": false,
-"incidents": [],
-"lastOdo": 173185,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"otherDamage": 2,
-"owners": 1,
-"provinces": [
-"Ontario (Normal)",
-"Nova Scotia (Normal)"
-],
-"regIn": "Nova Scotia",
-"report": "72326726",
-"reportDate": "August 27, 2026",
-"services": 17,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Commercial"
-]
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/716211/4673_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [
 16785.68,
@@ -3516,6 +3482,36 @@
 "uses": [
 "Commercial",
 "Personal"
+]
+},
+"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/734485/7965_CARFAX%20Canada%20Vehicle%20History%20Report%20Copy.pdf": {
+"amounts": [
+13190.07
+],
+"branding": "Normal",
+"damageFound": true,
+"damageNotes": [
+"Police report: accident reported"
+],
+"imported": true,
+"incidents": [],
+"lastOdo": 75869,
+"lien": "not checked",
+"oneOwnerBadge": false,
+"openRecall": false,
+"otherDamage": 0,
+"owners": 3,
+"provinces": [
+"Québec (Normal)"
+],
+"regIn": "Québec",
+"report": "74271512",
+"reportDate": "November 18, 2026",
+"services": 0,
+"stolen": false,
+"usHistory": false,
+"uses": [
+"Lease"
 ]
 }
 }
