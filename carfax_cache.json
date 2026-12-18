@@ -3484,36 +3484,6 @@
 "usHistory": false,
 "uses": []
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/734793/3102_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [
-1323.58,
-1324.0,
-1034.41,
-16694.0
-],
-"branding": "Normal",
-"damageFound": true,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 89689,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"otherDamage": 1,
-"owners": 2,
-"provinces": [
-"Ontario (Normal)",
-"Québec (Normal)"
-],
-"regIn": "Québec",
-"report": "74418773",
-"reportDate": "November 24, 2026",
-"services": 14,
-"stolen": false,
-"usHistory": false,
-"uses": []
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/734797/7295_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [
 9187.4
