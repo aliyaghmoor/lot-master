@@ -3536,5 +3536,113 @@
 "uses": [
 "Lease"
 ]
+},
+"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/735029/7071_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
+"amounts": [],
+"branding": "Normal",
+"damageFound": false,
+"damageNotes": [],
+"imported": false,
+"incidents": [],
+"lastOdo": 9315,
+"lien": "not checked",
+"oneOwnerBadge": false,
+"openRecall": false,
+"owners": 1,
+"provinces": [
+"Ontario (Normal)"
+],
+"regIn": "Ontario",
+"report": "74035092",
+"reportDate": "November 7, 2026",
+"services": 2,
+"stolen": false,
+"usHistory": false,
+"uses": [
+"Commercial"
+]
+},
+"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/735035/9971_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
+"amounts": [],
+"branding": "Normal",
+"damageFound": false,
+"damageNotes": [],
+"imported": false,
+"incidents": [],
+"lastOdo": 41402,
+"lien": "not checked",
+"oneOwnerBadge": true,
+"openRecall": true,
+"owners": 1,
+"provinces": [
+"Ontario (Normal)"
+],
+"regIn": "Ontario",
+"report": "73259917",
+"reportDate": "October 6, 2026",
+"services": 6,
+"stolen": false,
+"usHistory": false,
+"uses": [
+"Personal"
+]
+},
+"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/735046/6270_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
+"amounts": [],
+"branding": "Normal",
+"damageFound": false,
+"damageNotes": [],
+"imported": false,
+"incidents": [],
+"lastOdo": 90183,
+"lien": "not checked",
+"oneOwnerBadge": false,
+"openRecall": false,
+"owners": 2,
+"provinces": [
+"Ontario (Normal)"
+],
+"regIn": "Ontario",
+"report": "74702690",
+"reportDate": "December 8, 2026",
+"services": 14,
+"stolen": false,
+"usHistory": false,
+"uses": [
+"Personal"
+]
+},
+"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/735074/9502_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
+"amounts": [
+13079.0,
+13757.0
+],
+"branding": "Normal",
+"damageFound": true,
+"damageNotes": [
+"Police report: minor damage",
+"Estimate: LEFT FRONT CORNER",
+"Claim: Collision"
+],
+"imported": false,
+"incidents": [],
+"lastOdo": 83279,
+"lien": "not checked",
+"oneOwnerBadge": false,
+"openRecall": false,
+"otherDamage": 0,
+"owners": 2,
+"provinces": [
+"Ontario (Normal)"
+],
+"regIn": "Ontario",
+"report": "74937498",
+"reportDate": "December 19, 2026",
+"services": 2,
+"stolen": false,
+"usHistory": false,
+"uses": [
+"Personal"
+]
 }
 }
