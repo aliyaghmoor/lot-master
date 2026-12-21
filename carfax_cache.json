@@ -1479,35 +1479,6 @@
 "Commercial"
 ]
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/711954/3587_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [
-0.0
-],
-"branding": "Normal",
-"damageFound": true,
-"damageNotes": [
-"Police report: minor damage",
-"Claim: Other Damage"
-],
-"imported": false,
-"incidents": [],
-"lastOdo": null,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"otherDamage": 0,
-"owners": 2,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "71522850",
-"reportDate": "July 25, 2026",
-"services": 0,
-"stolen": false,
-"usHistory": false,
-"uses": []
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/711997/2678_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [],
 "branding": "Normal",
