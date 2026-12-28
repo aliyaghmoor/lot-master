@@ -981,31 +981,6 @@
 "Personal"
 ]
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/698344/9299_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": true,
-"incidents": [],
-"lastOdo": 64686,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 1,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "70768358",
-"reportDate": "June 22, 2026",
-"services": 7,
-"stolen": false,
-"usHistory": true,
-"uses": [
-"Fleet"
-]
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/698611/3189_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
 "amounts": [],
 "branding": "Normal",
@@ -2061,31 +2036,6 @@
 "usHistory": false,
 "uses": [
 "Personal"
-]
-},
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/723533/6804_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 64480,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 1,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "73397748",
-"reportDate": "October 13, 2026",
-"services": 4,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Fleet"
 ]
 },
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/724536/800_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
@@ -3620,39 +3570,6 @@
 "usHistory": false,
 "uses": [
 "Fleet",
-"Personal"
-]
-},
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/735916/524_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [
-10378.89,
-10703.0
-],
-"branding": "Normal",
-"damageFound": true,
-"damageNotes": [
-"Police report: minor damage",
-"Claim: Collision"
-],
-"imported": false,
-"incidents": [],
-"lastOdo": 75362,
-"lien": "not checked",
-"oneOwnerBadge": false,
-"openRecall": false,
-"otherDamage": 0,
-"owners": 2,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "73783697",
-"reportDate": "October 28, 2026",
-"services": 15,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Commercial",
 "Personal"
 ]
 }
