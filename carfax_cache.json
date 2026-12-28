@@ -3594,31 +3594,6 @@
 "Personal"
 ]
 },
-"https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/735816/8119_CARFAX%20Canada%20Vehicle%20History%20Report.pdf": {
-"amounts": [],
-"branding": "Normal",
-"damageFound": false,
-"damageNotes": [],
-"imported": false,
-"incidents": [],
-"lastOdo": 112976,
-"lien": "found",
-"oneOwnerBadge": false,
-"openRecall": false,
-"owners": 1,
-"provinces": [
-"Ontario (Normal)"
-],
-"regIn": "Ontario",
-"report": "",
-"reportDate": "December 19, 2026",
-"services": 16,
-"stolen": false,
-"usHistory": false,
-"uses": [
-"Personal"
-]
-},
 "https://autobunny-docs.s3.ca-central-1.amazonaws.com/1080/listingdocuments/735829/1209_CARFAX%20Canada%20Vehicle%20History%20Report%20Copy.pdf": {
 "amounts": [],
 "branding": "Normal",
