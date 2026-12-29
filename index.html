@@ -323,7 +323,7 @@ function show(c){
     facts += fact('Carfax report', '#' + esc(cf.report) + (cf.reportDate ? '<br><span style="font-weight:500;color:var(--dim)">' + esc(cf.reportDate) + '</span>' : ''));
     if (cf.lastOdo) facts += fact('Last Carfax odometer', cf.lastOdo.toLocaleString('en-CA') + ' km');
   }
-  const specs = [['Stock', c.stock], ['VIN', c.vin || 'Not on the website. Check the car (windshield or door).'], ['Exterior', c.ext], ['Interior', c.int], ['Engine', c.engine], ['Drive', c.drive], ['Transmission', c.trans], ['Fuel', c.fuel], ['Body', c.body], ['Seats', c.seats]]
+  const specs = [['Stock', c.stock], ['VIN', c.vin ? c.vin + (c.vinCheck ? ' (' + c.vinCheck + ', check the car)' : '') : 'Not on the website. Check the car (windshield or door).'], ['Exterior', c.ext], ['Interior', c.int], ['Engine', c.engine], ['Drive', c.drive], ['Transmission', c.trans], ['Fuel', c.fuel], ['Body', c.body], ['Seats', c.seats]]
     .filter(s => s[1] && s[1] !== '-').map(s => fact(s[0], esc(s[1]))).join('');
   const notes = cf && cf.damageNotes && cf.damageNotes.length ? `<div class="sect"><h3>What the Carfax says</h3><ul>${cf.damageNotes.map(n => '<li>' + esc(n) + '</li>').join('')}</ul>
     <div class="note">Carfax lists an estimate and a claim for the same incident separately, so amounts can overlap. Don't add them up; quote the report.</div></div>` : '';
