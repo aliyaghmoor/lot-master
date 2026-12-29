@@ -36,7 +36,7 @@ export function inventoryText(cars) {
     const has = FEATURES.map(f => f[0]).filter(f => hasFeature(c, f));
     return [
       `#${c.stock} | ${c.title}`,
-      `price ${c.price == null ? 'not listed (call for price)' : money(c.price)} | ${c.km ? c.km.toLocaleString('en-US') + ' km' : 'km n/a'} | ${c.body} | ${c.ext} outside, ${c.int} inside | ${c.engine} | ${c.drive} | ${c.trans} | ${c.fuel} | seats ${c.seats || 'n/a'} | VIN ${c.vin || 'not on the website (check the car)'}`,
+      `price ${c.price == null ? 'not listed (call for price)' : money(c.price)} | ${c.km ? c.km.toLocaleString('en-US') + ' km' : 'km n/a'} | ${c.body} | ${c.ext} outside, ${c.int} inside | ${c.engine} | ${c.drive} | ${c.trans} | ${c.fuel} | seats ${c.seats || 'n/a'} | VIN ${c.vin ? c.vin + (c.vinCheck ? ` (${c.vinCheck}, check the car)` : '') : 'not on the website (check the car)'}`,
       carfax(c),
       c.warranty ? `Warranty: ${c.warranty}` : '',
       `Popular features listed: ${has.join(', ') || 'none'}`,

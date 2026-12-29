@@ -40,9 +40,13 @@ def parse_page(slug):
     c['int'] = spec.get('Interior', '')
     c['fuel'] = spec.get('Fuel Type', '')
     c['seats'] = spec.get('Passengers', '')
+    # The dealer's own VIN field. Old cars have short VINs, and typos (16 characters, or O for 0) happen.
+    dv = re.search(r'data-vin="([^"]*)"', h)
     vins = re.findall(r'\b[A-HJ-NPR-Z0-9]{17}\b', h)
     vins = [v for v in vins if re.search(r'[A-Z]', v) and re.search(r'\d', v)]
-    c['vin'] = vins[0] if vins else ''
+    c['vin'] = html.unescape(dv.group(1)).strip().upper() if dv and dv.group(1).strip() else (vins[0] if vins else '')
+    c['vinCheck'] = '' if not c['vin'] or re.fullmatch(r'[A-HJ-NPR-Z0-9]{17}', c['vin']) else (
+        'older-style VIN' if (c.get('year') or 2000) < 1981 else 'this VIN looks mistyped on the website')
     # price: the listing price shown near the title
     head = t[:t.find('Features & Options')] if 'Features & Options' in t else t
     pm = re.findall(r'\$\s?([\d,]{5,9})(?!\.\d)', head)
